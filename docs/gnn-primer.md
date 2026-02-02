@@ -4,6 +4,7 @@
 A Graph Neural Network learns from connected entities (nodes) and their relationships (edges). Instead of treating each row independently, a GNN passes messages across neighbors so each node embedding captures local graph context.
 
 ![GNN aggregation and message passing overview](gnn-architectures.png)
+
 *Sampling and aggregation intuition for graph neural nets.*
 
 In this repo, the graph is bipartite:
@@ -22,10 +23,6 @@ Typical outputs:
 - Customer embeddings for personalization
 - Category embeddings for similarity or retrieval
 - Edge scores for ranking likely interactions
-
-### Visual: Message Passing Intuition
-![Message passing intuition](gnn-architectures.png)
-*Neighborhood aggregation and message-passing intuition.*
 
 ## Common use cases
 - Recommender systems (users-items, users-content)
@@ -51,9 +48,6 @@ Typical outputs:
 - Sequence model over purchase histories + metadata
 - Included for comparison against graph approaches
 
-### Visual: Architecture Map In This Repo
-![Repository architecture flow](repo_flow.png)
-*End-to-end repository flow from data to models, metrics, and optional Neo4j export.*
 
 ## Why compare graph and sequence models?
 - Sequence models capture order well
