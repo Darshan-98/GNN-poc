@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environments
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Data and artifacts
+logs/
+outputs/
+data/raw/
+data/external/
+!data/raw/
+!data/raw/dataverse_files/
+data/raw/dataverse_files/*
+!data/raw/dataverse_files/amazon-purchases-sample.csv
+!data/raw/dataverse_files/survey.csv
+!data/raw/dataverse_files/fields.csv
+
+# Model artifacts
+*.tfrecords
+*.zip
+
+# Local config overrides
+config/*.local.ini
+
+# Allow docs
+!data/README.md

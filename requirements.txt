@@ -1,0 +1,8 @@
+matplotlib
+networkx
+numpy
+pandas
+scikit-learn
+tensorflow
+tensorflow-gnn
+neo4j
