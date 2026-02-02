@@ -4,7 +4,7 @@
 A Graph Neural Network learns from connected entities (nodes) and their relationships (edges). Instead of treating each row independently, a GNN passes messages across neighbors so each node embedding captures local graph context.
 
 ![GNN aggregation and message passing overview](gnn-architectures.png)
-*Figure: neighborhood sampling and aggregation intuition for graph neural networks.*
+*Sampling and aggregation intuition for graph neural nets.*
 
 In this repo, the graph is bipartite:
 - `Customer` nodes
@@ -13,27 +13,7 @@ In this repo, the graph is bipartite:
 
 ### Visual: Bipartite Purchase Graph
 ![Bipartite purchase graph example](bipartite_graph.png)
-*Figure: example customer-category bipartite graph used in this project.*
-
-```mermaid
-graph LR
-  subgraph Customers
-    C1[Customer A]
-    C2[Customer B]
-    C3[Customer C]
-  end
-  subgraph Categories
-    K1[Headphones]
-    K2[Flash Memory]
-    K3[Books]
-  end
-
-  C1 -- PURCHASED --> K1
-  C1 -- PURCHASED --> K2
-  C2 -- PURCHASED --> K2
-  C2 -- PURCHASED --> K3
-  C3 -- PURCHASED --> K1
-```
+*Example customer-category bipartite graph used in this project.*
 
 ## What GNNs do here
 The model learns embeddings that help score customer-category affinity (link prediction / next-interest style recommendation).
@@ -44,14 +24,8 @@ Typical outputs:
 - Edge scores for ranking likely interactions
 
 ### Visual: Message Passing Intuition
-```mermaid
-flowchart LR
-  N1[Customer Node Features] --> MP1[Aggregate Neighbor Messages]
-  N2[Category Node Features] --> MP1
-  E[Edge Features: count, recency, quantity, price] --> MP1
-  MP1 --> U[Node Embedding Update]
-  U --> S[Link Score: customer-category affinity]
-```
+![Message passing intuition](gnn-architectures.png)
+*Neighborhood aggregation and message-passing intuition.*
 
 ## Common use cases
 - Recommender systems (users-items, users-content)
@@ -78,19 +52,8 @@ flowchart LR
 - Included for comparison against graph approaches
 
 ### Visual: Architecture Map In This Repo
-```mermaid
-flowchart TD
-  A[Amazon Purchases + Survey Data] --> B[Graph Construction]
-  B --> C1[Simple GNN]
-  B --> C2[GraphSAGE + Edge Features]
-  B --> C3[Post-processing GNN (Main Script)]
-  A --> D[LSTM Baseline]
-  C1 --> E[Metrics + Embeddings]
-  C2 --> E
-  C3 --> E
-  D --> E
-  E --> F[Optional Neo4j Export]
-```
+![Repository architecture flow](repo_flow.png)
+*End-to-end repository flow from data to models, metrics, and optional Neo4j export.*
 
 ## Why compare graph and sequence models?
 - Sequence models capture order well

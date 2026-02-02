@@ -23,6 +23,8 @@ Architectures explored in this repo:
 - Post-processing GNN variant (main script)
 - LSTM baseline (non-graph comparator)
 
+![Repository architecture flow](docs/repo_flow.png)
+
 For a slightly deeper explanation, see `docs/gnn-primer.md`.
 
 ## Quickstart
